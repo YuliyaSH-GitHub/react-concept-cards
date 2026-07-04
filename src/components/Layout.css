@@ -1,0 +1,37 @@
+.nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+  color: var(--foreground);
+}
+
+/* NavLink автоматически добавляет класс .active текущему маршруту */
+.nav-links a.active {
+  color: var(--foreground);
+  border-bottom-color: #e25563;
+}
+
+.nav-likes {
+  color: #e25563;
+  font-weight: 600;
+}
