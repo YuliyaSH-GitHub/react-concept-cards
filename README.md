@@ -1,16 +1,38 @@
-# React + Vite
+# React Concept Cards
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Учебный проект для знакомства с экосистемой React: главная страница с карточками базовых концепций (компоненты, props, состояние, списки) и страница «О проекте».
 
-Currently, two official plugins are available:
+## Стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **Vite 8** — основа и сборка
+- **React Router 8** — маршрутизация (страницы `/` и `/about`, общий layout с `<Outlet />`)
+- **Zustand** — глобальное состояние (лайки карточек, счётчик в шапке)
+- **Tailwind CSS 4** + **shadcn/ui** — стили и готовые компоненты
+- Светлая и тёмная темы — автоматически по системной настройке
 
-## React Compiler
+## Запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # дев-сервер на http://localhost:5173
+npm run build    # продакшен-сборка в dist/
+npm run lint     # проверка кода (oxlint)
+```
 
-## Expanding the Oxlint configuration
+## Структура
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+src/
+├── main.jsx            # точка входа, BrowserRouter
+├── App.jsx             # таблица маршрутов
+├── components/
+│   ├── Layout.jsx      # шапка с навигацией + <Outlet />
+│   ├── Card.jsx        # карточка концепции
+│   └── ui/             # компоненты shadcn/ui
+├── pages/
+│   ├── HomePage.jsx    # главная: сетка карточек
+│   └── AboutPage.jsx   # о проекте
+├── store/
+│   └── likesStore.js   # Zustand-store лайков
+└── index.css           # Tailwind, тема, общие стили
+```
